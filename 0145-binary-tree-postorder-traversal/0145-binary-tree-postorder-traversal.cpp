@@ -11,15 +11,16 @@
  */
 class Solution {
 public:
-    void check(TreeNode* root, vector<int>&arr){
+    void fun(vector<int>&arr, TreeNode* root){
         if(root==NULL) return;
-        check(root->left,arr);
-        check(root->right, arr);
+        // left right root
+        fun(arr,root->left);
+        fun(arr,root->right);
         arr.push_back(root->val);
     }
     vector<int> postorderTraversal(TreeNode* root) {
         vector<int>arr;
-        check(root,arr);
+        fun(arr,root);
         return arr;
     }
 };
