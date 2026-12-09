@@ -11,56 +11,32 @@
  */
 class Solution {
 public:
-    // int height(TreeNode* root){
-    //     int ct_1=0,ct_2=0;
-    //     while(root->right){
-    //         ct_1++;
-    //         root=root->right;
-    //     }
-    //     while(root->left;;){
-    //         ct_2++;
-    //         root=root->right;
-    //     }
-    //     return (ct_1>ct_2)?ct_1:ct_2;
-    // }
-    void dfs(TreeNode* root, int ct, vector<int>&tootsie){
-        if(root==nullptr) return;
-        if(ct==tootsie.size()) tootsie.push_back(root->val);
-        dfs(root->right,ct+1,tootsie);
-        dfs(root->left,ct+1,tootsie);
+    void fun(vector<int>&arr, TreeNode* root){
+        if(root==NULL) return;
+        queue<TreeNode*>q;
+        q.push(root);
+        arr.push_back(root->val);
+        while(!q.empty()){
+            int size=q.size();
+            while(size--){
+                TreeNode* front=q.front();
+                q.pop();
+                if(front->right!=NULL) {
+                    q.push(front->right);
+                }
+                if(front->left!=NULL) q.push(front->left);
+            }
+            while(!q.empty()){
+                TreeNode* front=q.front();
+                arr.push_back(front->val);
+                break;
+            }
+        }
     }
     vector<int> rightSideView(TreeNode* root) {
-        // use queues...
-        vector<int>tootsie;
-        dfs(root,0,tootsie);
-        return tootsie;
-        // int h=height(root);
-        // int ct=0;
-        // tootsie.push_back(head->val);
-        // // ct+=1;
-        // while(head->left){
-        //     TreeNode* temp=head;
-        //     while(temp){
-        //         temp=temp->next;
-        //     }
-        //     tootsie.push_back(head->val);
-        //     head=head->left
-        // }
-        // return tootsie;
-
-
-
-        // head->val=0;
-        // while(head->right){
-        //     tootsie.push_back(head->right->val);
-        //     head->right->val=0;
-        //     head=head->right;
-            
-        // }
-        // while(head->left && head->lefet->val!=0){
-
-        // }
-
-
+        // pre-order?? root r l 
+        vector<int>arr;
+        fun(arr,root);
+        return arr;
     }
 };
