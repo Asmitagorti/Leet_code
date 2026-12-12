@@ -21,7 +21,7 @@ public:
         
     }
     int maxPathSum(TreeNode* root) {
-        // inorder
+        // postorder
         if(root==NULL) return 0;
         fun(root);
         return maxi;
