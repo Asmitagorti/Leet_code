@@ -11,32 +11,29 @@
  */
 class Solution {
 public:
-    void fun(vector<int>&arr, TreeNode* root){
-        if(root==NULL) return;
+    vector<int> rightSideView(TreeNode* root) {
+        vector<int>v;
+        if(root==NULL) return v;
         queue<TreeNode*>q;
         q.push(root);
-        arr.push_back(root->val);
+        v.push_back(root->val);
         while(!q.empty()){
             int size=q.size();
+            vector<int>hi;
             while(size--){
                 TreeNode* front=q.front();
                 q.pop();
-                if(front->right!=NULL) {
+                if(front->right!=NULL){
                     q.push(front->right);
+                    hi.push_back(front->right->val);
                 }
-                if(front->left!=NULL) q.push(front->left);
+                if(front->left!=NULL){
+                    q.push(front->left);
+                    hi.push_back(front->left->val);
+                }
             }
-            while(!q.empty()){
-                TreeNode* front=q.front();
-                arr.push_back(front->val);
-                break;
-            }
+            if(!hi.empty()) v.push_back(hi[0]);
         }
-    }
-    vector<int> rightSideView(TreeNode* root) {
-        // pre-order?? root r l 
-        vector<int>arr;
-        fun(arr,root);
-        return arr;
+        return v;
     }
 };
