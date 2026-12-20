@@ -12,33 +12,36 @@
 class Solution {
 public:
     vector<vector<int>> verticalTraversal(TreeNode* root) {
-        // levelOrder
-        queue<pair<TreeNode*,pair<int,int>>>q;
-        map<int,map<int,multiset<int>>>m;
         vector<vector<int>>arr;
         if(root==NULL) return arr;
+        queue<pair<TreeNode*,pair<int,int>>>q;
         q.push({root,{0,0}});
+        map<int,map<int,multiset<int>>>m;
         m[0][0].insert(root->val);
         while(!q.empty()){
             int size=q.size();
-            for(int i=0;i<size;i++){
+            while(size--){
                 auto [node,pos]=q.front();
                 auto [row,col]=pos;
                 q.pop();
-                if(node->left!=NULL) {q.push({node->left,{row+1,col-1}});m[col-1][row+1].insert(node->left->val);}
-                if(node->right!=NULL) {q.push({node->right,{row+1,col+1}});m[col+1][row+1].insert(node->right->val);}
+                if(node->left!=NULL){
+                    q.push({node->left,{row+1,col-1}});
+                    m[col-1][row+1].insert(node->left->val);
+                }
+                if(node->right!=NULL){
+                    q.push({node->right,{row+1,col+1}});
+                    m[col+1][row+1].insert(node->right->val);
+                }
             }
-            // cout<<endl;
         }
         for(auto i:m){
-            // i.first -> int, i.second -> map
-            vector<int>bye;
+            // i.first -> col, i.second -> map
+            vector<int>v;
             for(auto j:i.second){
-                // j.first -> int, j.second -> multiset
-                multiset<int>hi=j.second;
-                for(int k:hi) bye.push_back(k);
+                // j.first -> row, j.second -> multiset
+                for(auto k:j.second) v.push_back(k);
             }
-            arr.push_back(bye);
+            arr.push_back(v);
         }
         return arr;
     }
