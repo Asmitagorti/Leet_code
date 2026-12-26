@@ -20,8 +20,7 @@ public:
             for(int j=0;j<n;j++){
                 if(grid[i][j]==1 && !vis[i][j]){
                     dfs(grid,i,j,vis,ct);
-                    if(flag) ct=0;
-                    flag=false;
+                    if(flag) {ct=0;flag=false;}
                     maxi+=ct;
                     ct=0;
                 }
