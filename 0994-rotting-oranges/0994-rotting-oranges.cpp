@@ -1,51 +1,43 @@
 class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
-        int n=grid.size(),m=grid[0].size();
-        vector<vector<bool>>vis(n,vector<bool>(m,false));
-        int ct=0,o=0;
+        int m=grid.size(),n=grid[0].size();
         queue<pair<int,int>>q;
-        for(int i=0;i<n;++i){
-            for(int j=0;j<m;++j){
-                if(grid[i][j]==2) {
-                    q.emplace(i,j);
-                    vis[i][j]=true;
+        int ct=0;
+        bool flag=false;
+        if(m==1 && n==1) {
+            if(grid[0][0]==1) return -1;
+            else return 0;
+        }
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==2){
+                    q.push({i,j});
                 }
-                else if(grid[i][j]==1) o++;
+                if(grid[i][j]==1) ct++;
             }
         }
-        if(o==0) return 0;
-        int dx[4]={-1,0,1,0};
-        int dy[4]={0,-1,0,1};
+        if(ct==0) return 0;
+        ct=0;
         while(!q.empty()){
-            int N=q.size();
-            while(N--){
-                auto [x,y]=q.front();
-                // cout<<x<<" "<<y<<endl;
-                q.pop();
-                for(int k=0;k<4;++k){
-                    int v1=dx[k]+x;
-                    int v2=dy[k]+y;
-                    if(v1>=0 && v1<n && v2>=0 && v2<m){
-                        if(grid[v1][v2]==1 && !vis[v1][v2]) {
-                            q.emplace(v1,v2);
-                            grid[v1][v2]=2;
-                            vis[v1][v2]=true;
-                        }
-                    }
-                }
-            }
+            int size=q.size();
             ct++;
-        }
-        // for(int i=0;i<n;++i){
-        //     for(int j=0;j<m;++j) cout<<grid[i][j]<<" ";
-        //     cout<<endl;
-        // }
-        for(int i=0;i<n;++i){
-            for(int j=0;j<m;++j){
-                if(grid[i][j]==1) return -1;
+            while(size--){
+                auto front=q.front();
+                auto [row,col]=front;
+                // cout<<row<<" "<<col<<endl;
+                q.pop();
+                if(row-1>=0 && grid[row-1][col]==1) {q.push({row-1,col});grid[row-1][col]=2;}
+                if(col+1<n && grid[row][col+1]==1) {q.push({row,col+1});grid[row][col+1]=2;}
+                if(row+1<m && grid[row+1][col]==1) {q.push({row+1,col});grid[row+1][col]=2;}
+                if(col-1>=0 && grid[row][col-1]==1) {q.push({row,col-1});grid[row][col-1]=2;}
             }
         }
-        return ct-1;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1){flag=true;break;}
+            }
+        }
+        return (flag)?-1:ct-1;
     }
 };
